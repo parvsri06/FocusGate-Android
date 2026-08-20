@@ -1,0 +1,71 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+      FocusGate is deliberately dark-only: the gate screen appears over other apps
+      at any hour, and a light flash would be its own distraction.
+    -->
+    <style name="Base.Theme.FocusGateV1" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/blue_400</item>
+        <item name="colorOnPrimary">@color/night_0</item>
+        <item name="colorPrimaryContainer">@color/blue_900</item>
+        <item name="colorOnPrimaryContainer">@color/blue_200</item>
+        <item name="colorSecondary">@color/blue_300</item>
+        <item name="colorOnSecondary">@color/night_0</item>
+        <!-- Without these, Material3 tonal buttons fall back to their default purple. -->
+        <item name="colorSecondaryContainer">@color/blue_900</item>
+        <item name="colorOnSecondaryContainer">@color/blue_200</item>
+        <item name="colorTertiary">@color/blue_300</item>
+        <item name="colorTertiaryContainer">@color/blue_900</item>
+        <item name="colorOnTertiaryContainer">@color/blue_200</item>
+
+        <item name="android:colorBackground">@color/night_0</item>
+        <item name="colorSurface">@color/night_1</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSurfaceVariant">@color/night_2</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/stroke</item>
+        <item name="colorError">@color/danger</item>
+
+        <item name="android:windowBackground">@color/night_0</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/text_muted</item>
+    </style>
+
+    <style name="Theme.FocusGateV1" parent="Base.Theme.FocusGateV1" />
+
+    <!-- The gate itself: same palette, but pinned to solid black and no insets fuss. -->
+    <style name="Theme.FocusGateV1.Gate" parent="Theme.FocusGateV1">
+        <item name="android:windowBackground">@color/night_0</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+
+    <!-- Text styles -->
+    <style name="Text.Title" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Text.CardLabel" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textColor">@color/blue_300</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Text.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <style name="Card.Focus" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/night_1</item>
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">@color/stroke</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:layout_marginBottom">14dp</item>
+    </style>
+
+</resources>

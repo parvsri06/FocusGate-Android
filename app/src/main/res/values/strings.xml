@@ -1,0 +1,55 @@
+<resources>
+    <string name="app_name">FocusGate</string>
+    <string name="tagline">Answer first. Scroll after.</string>
+
+    <string name="accessibility_description">Watches which app comes to the foreground so FocusGate can put a question in front of the apps you chose to gate.</string>
+
+    <!-- Dashboard -->
+    <string name="label_gate_status">Gate status</string>
+    <string name="label_unlock_duration">Unlock duration</string>
+    <string name="label_question_bank">Question bank</string>
+    <string name="label_apps">Apps to gate</string>
+    <string name="unit_minutes">minutes</string>
+    <string name="hint_unlock_duration">How long a correct answer keeps an app open before it asks again.</string>
+    <string name="action_open_accessibility">Open accessibility settings</string>
+    <string name="action_load_file">Load file</string>
+    <string name="action_build_qb">Build Your QB</string>
+
+    <!-- Build Your QB -->
+    <string name="title_build_qb">Build Your QB</string>
+    <string name="build_qb_intro">A question bank is a JSON file: a list of question-and-answer pairs FocusGate shows at the gate. The easiest way to make one is to let an AI turn your own notes into it. Here is everything you need.</string>
+    <string name="label_steps">How it works</string>
+    <string name="build_qb_steps">1.  Copy the prompt below.\n2.  Open your AI chat (ChatGPT, Gemini, Claude, etc.).\n3.  Paste the prompt, then replace the last line with your own notes, topics, or textbook text.\n4.  The AI replies with the JSON. Save it as a .json file (or copy it into one).\n5.  Come back here and tap Load file to start using it.\n\nStuck on the format? Save or copy the sample below and give it to the AI as an example.</string>
+    <string name="label_ai_prompt">Prompt for your AI</string>
+    <string name="hint_ai_prompt">Copy this, paste it into your AI, and add your material at the end.</string>
+    <string name="action_copy_prompt">Copy prompt</string>
+    <string name="label_sample_file">Sample question bank</string>
+    <string name="hint_sample_file">The exact format FocusGate accepts. Save it as a file or copy it to show your AI.</string>
+    <string name="action_save_sample">Save sample file</string>
+    <string name="action_copy_sample">Copy sample</string>
+
+    <!-- App picker -->
+    <string name="title_apps_to_gate">Apps to gate</string>
+    <string name="hint_search_apps">Search apps</string>
+    <string name="action_back">Back</string>
+    <string name="state_loading_apps">Loading installed apps…</string>
+    <string name="state_no_matches">No apps match that search.</string>
+
+    <!-- Stealth & protection -->
+    <string name="label_stealth">Stealth &amp; protection</string>
+    <string name="label_uninstall_protection">Uninstall protection</string>
+    <string name="hint_uninstall_protection">Registers FocusGate as a device admin. While it\'s on, Android blocks the Uninstall button in Settings → Apps, so the app can only be removed through the deliberate button below.</string>
+    <string name="label_hide_icon">Hide from app drawer</string>
+    <string name="hint_hide_icon">Removes the FocusGate icon so it\'s out of sight and harder to disable.</string>
+    <string name="hint_reopen_code">Icon hidden. To reopen FocusGate, pull down Quick Settings and tap the FocusGate tile. If it isn\'t there, edit your Quick Settings (the pencil/＋) and add it.</string>
+    <string name="tile_label">FocusGate</string>
+    <string name="action_remove_app">Remove FocusGate</string>
+    <string name="remove_confirm_title">Delete FocusGate completely?</string>
+    <string name="remove_confirm_message">This is the only way to fully remove FocusGate. It turns off uninstall protection, restores the icon, and opens Android\'s uninstaller to delete the app and all its settings from this device.\n\nDo this only if you really mean to — not on a doom-scrolling urge.</string>
+    <string name="remove_confirm_yes">Delete completely</string>
+
+    <!-- Gate -->
+    <string name="label_question">Question</string>
+    <string name="hint_your_answer">Your answer</string>
+    <string name="action_unlock">Unlock</string>
+</resources>

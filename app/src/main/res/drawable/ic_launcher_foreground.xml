@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  FocusGate mark: an arched gateway with a lit core at its centre.
+  Artwork is kept inside the adaptive-icon safe zone (radius ~30 around 54,54).
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- The gateway arch: two posts joined by a semicircle -->
+    <path
+        android:pathData="M34,78 L34,54 A20,20 0 0 1 74,54 L74,78"
+        android:strokeWidth="8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:startX="34"
+                android:startY="30"
+                android:endX="74"
+                android:endY="80"
+                android:type="linear">
+                <item android:offset="0" android:color="#FFA8C9FF" />
+                <item android:offset="0.5" android:color="#FF5B93F5" />
+                <item android:offset="1" android:color="#FF1D4ED8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Threshold bar the gate stands on -->
+    <path
+        android:pathData="M28,78 L80,78"
+        android:strokeWidth="8"
+        android:strokeLineCap="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:startX="28"
+                android:startY="78"
+                android:endX="80"
+                android:endY="78"
+                android:type="linear">
+                <item android:offset="0" android:color="#FF1D4ED8" />
+                <item android:offset="0.5" android:color="#FF7DAFFF" />
+                <item android:offset="1" android:color="#FF1D4ED8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!--
+      The focus core, centred in the archway's interior (apex y=34, threshold y=78).
+      Kept as one solid shape — thin concentric rings turn to mush at launcher sizes.
+    -->
+    <path android:pathData="M54,56 m-9,0 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="54"
+                android:centerY="56"
+                android:gradientRadius="9"
+                android:type="radial">
+                <item android:offset="0" android:color="#FFFFFFFF" />
+                <item android:offset="1" android:color="#FF9BC4FF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+</vector>

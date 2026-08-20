@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Blue on black. night_* are the surfaces, blue_* the accent ramp. -->
+    <color name="night_0">#FF05070C</color>
+    <color name="night_1">#FF0B111C</color>
+    <color name="night_2">#FF131C2B</color>
+    <color name="night_3">#FF1B2537</color>
+    <color name="stroke">#FF1E293B</color>
+
+    <color name="blue_200">#FFA8C9FF</color>
+    <color name="blue_300">#FF7DAFFF</color>
+    <color name="blue_400">#FF5B93F5</color>
+    <color name="blue_500">#FF2F6BF0</color>
+    <color name="blue_600">#FF1D4ED8</color>
+    <color name="blue_900">#FF12244A</color>
+
+    <color name="text_primary">#FFEAF0FA</color>
+    <color name="text_secondary">#FF94A3B8</color>
+    <color name="text_muted">#FF64748B</color>
+    <color name="danger">#FFF87171</color>
+</resources>

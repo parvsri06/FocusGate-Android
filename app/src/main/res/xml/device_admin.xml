@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<device-admin xmlns:android="http://schemas.android.com/apk/res/android">
+    <!--
+      No policies are requested. Uninstall protection comes from simply being an active
+      admin, so we deliberately ask for nothing that would let the app lock or wipe the device.
+    -->
+    <uses-policies />
+</device-admin>
