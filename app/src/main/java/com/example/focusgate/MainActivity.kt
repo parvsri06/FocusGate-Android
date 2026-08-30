@@ -10,6 +10,8 @@ import android.graphics.drawable.Icon
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.provider.OpenableColumns
 import android.provider.Settings
 import android.text.TextUtils
@@ -45,6 +47,22 @@ class MainActivity : AppCompatActivity() {
     private lateinit var protectSwitch: MaterialSwitch
     private lateinit var hideSwitch: MaterialSwitch
     private lateinit var reopenHint: TextView
+    private lateinit var lockStatus: TextView
+    private lateinit var lockHint: TextView
+    private lateinit var lockNowButton: MaterialButton
+    private lateinit var durationHint: TextView
+    private lateinit var durationSlider: Slider
+
+    /** Ticks the editing-window countdown so the card locks itself while you are looking at it. */
+    private val lockTicker = Handler(Looper.getMainLooper())
+    private val lockTick = object : Runnable {
+        override fun run() {
+            refreshLock()
+            if (Prefs.lockState(this@MainActivity) == Prefs.LockState.EDITING) {
+                lockTicker.postDelayed(this, 1_000L)
+            }
+        }
+    }
 
     private lateinit var dpm: DevicePolicyManager
     private val adminComponent by lazy { AdminReceiver.component(this) }
@@ -83,6 +101,10 @@ class MainActivity : AppCompatActivity() {
         protectSwitch = findViewById(R.id.protectSwitch)
         hideSwitch = findViewById(R.id.hideSwitch)
         reopenHint = findViewById(R.id.reopenHint)
+        lockStatus = findViewById(R.id.lockStatus)
+        lockHint = findViewById(R.id.lockHint)
+        lockNowButton = findViewById(R.id.lockNowButton)
+        durationHint = findViewById(R.id.durationHint)
 
         dpm = getSystemService(DevicePolicyManager::class.java)
         setupStealthControls()
@@ -91,18 +113,27 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
         }
 
-        val slider = findViewById<Slider>(R.id.durationSlider)
-        slider.valueFrom = Prefs.MIN_UNLOCK_MINUTES.toFloat()
-        slider.valueTo = Prefs.MAX_UNLOCK_MINUTES.toFloat()
+        durationSlider = findViewById(R.id.durationSlider)
+        durationSlider.valueFrom = Prefs.MIN_UNLOCK_MINUTES.toFloat()
+        durationSlider.valueTo = Prefs.MAX_UNLOCK_MINUTES.toFloat()
         // A value saved under the old 120-minute cap could sit outside the range and crash the slider.
         val minutes = Prefs.unlockMinutes(this).coerceIn(Prefs.MIN_UNLOCK_MINUTES, Prefs.MAX_UNLOCK_MINUTES)
-        slider.value = minutes.toFloat()
+        durationSlider.value = minutes.toFloat()
         durationValue.text = minutes.toString()
-        slider.addOnChangeListener { _, value, fromUser ->
-            val minutes = value.toInt()
-            durationValue.text = minutes.toString()
-            if (fromUser) Prefs.setUnlockMinutes(this, minutes)
+        durationSlider.addOnChangeListener { slider, value, fromUser ->
+            val chosen = value.toInt()
+            durationValue.text = chosen.toString()
+            if (!fromUser) return@addOnChangeListener
+            // The lock can close between the slider being enabled and the drag finishing.
+            if (!Prefs.setUnlockMinutes(this, chosen)) {
+                val saved = Prefs.unlockMinutes(this)
+                slider.value = saved.toFloat()
+                durationValue.text = saved.toString()
+            }
+            refreshLock()
         }
+
+        lockNowButton.setOnClickListener { confirmLockNow() }
 
         findViewById<MaterialButton>(R.id.loadBankButton).setOnClickListener {
             // Plenty of file providers mislabel .json, so accept anything and validate on read.
@@ -127,6 +158,83 @@ class MainActivity : AppCompatActivity() {
         refreshBank()
         refreshBlockedApps()
         refreshStealth()
+        lockTicker.removeCallbacks(lockTick)
+        lockTick.run()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        lockTicker.removeCallbacks(lockTick)
+    }
+
+    /**
+     * Paints the settings-lock card and enables or disables the controls it governs.
+     *
+     * Three states: nothing committed yet, a ten-minute editing window still open, or frozen
+     * until the three days are up.
+     */
+    private fun refreshLock() {
+        when (Prefs.lockState(this)) {
+            Prefs.LockState.OPEN -> {
+                lockStatus.setText(R.string.lock_state_open)
+                lockStatus.setTextColor(getColor(R.color.text_primary))
+                lockHint.setText(R.string.lock_hint_open)
+                lockNowButton.isVisible = true
+                durationHint.setText(R.string.hint_unlock_duration)
+            }
+
+            Prefs.LockState.EDITING -> {
+                val left = Prefs.editWindowRemaining(this)
+                lockStatus.text = "Locks in ${formatCountdown(left)}"
+                lockStatus.setTextColor(getColor(R.color.blue_300))
+                lockHint.setText(R.string.lock_hint_editing)
+                lockNowButton.isVisible = true
+                durationHint.setText(R.string.hint_unlock_duration)
+            }
+
+            Prefs.LockState.LOCKED -> {
+                lockStatus.text = "Locked until ${Prefs.formatUnlockMoment(this)}"
+                lockStatus.setTextColor(getColor(R.color.danger))
+                val days = Prefs.daysLeftOnLock(this)
+                lockHint.text = "Your gated apps and unlock duration are fixed for " +
+                    "$days more ${plural(days, "day")}. That was the point — a decision made " +
+                    "with a clear head shouldn't bend to the next urge."
+                lockNowButton.isVisible = false
+                durationHint.setText(R.string.lock_locked_notice)
+            }
+        }
+
+        val editable = Prefs.settingsEditable(this)
+        durationSlider.isEnabled = editable
+        durationSlider.alpha = if (editable) 1f else 0.5f
+    }
+
+    private fun confirmLockNow() {
+        if (Prefs.blockedPackages(this).isEmpty()) {
+            // Locking an empty blocklist gates nothing and costs three days of not fixing that.
+            Toast.makeText(this, "Choose at least one app to gate first.", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Lock these settings in?")
+            .setMessage(
+                "The apps you gate and the ${Prefs.unlockMinutes(this)}-minute unlock will be " +
+                    "frozen for ${Prefs.LOCK_DAYS} days. Nothing here can change them until then — " +
+                    "not even you.\n\nYour question bank and the stealth options stay editable."
+            )
+            .setPositiveButton("Lock for ${Prefs.LOCK_DAYS} days") { _, _ ->
+                Prefs.lockNow(this)
+                refreshLock()
+            }
+            .setNegativeButton("Not yet", null)
+            .show()
+    }
+
+    /** m:ss for the editing window, which is only ever minutes long. */
+    private fun formatCountdown(millis: Long): String {
+        val totalSeconds = ((millis + 999L) / 1000L).toInt()
+        return "%d:%02d".format(totalSeconds / 60, totalSeconds % 60)
     }
 
     private fun setupStealthControls() {

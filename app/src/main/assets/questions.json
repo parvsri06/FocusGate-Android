@@ -1,7 +1,8 @@
 [
-  { "prompt": "Solve for x: 2x + 7 = 25", "answer": "9" },
-  { "prompt": "Differentiate: d/dx (3x^2 - 5x + 7)", "answer": "6x-5" },
-  { "prompt": "What is 17 * 23?", "answer": "391" },
-  { "prompt": "Simplify: (x^2 - 9) / (x - 3)", "answer": "x+3" },
-  { "prompt": "What is the derivative of sin(x)?", "answer": "cos(x)" }
+  { "prompt": "Solve for x: 2x + 7 = 25", "answers": ["9", "x = 9"] },
+  { "prompt": "Differentiate: d/dx (3x^2 - 5x + 7)", "answers": ["6x-5", "6x - 5"] },
+  { "prompt": "What is 17 * 23?", "answers": ["391"] },
+  { "prompt": "Simplify: (x^2 - 9) / (x - 3)", "answers": ["x+3", "x + 3"] },
+  { "prompt": "What is the derivative of sin(x)?", "answers": ["cos(x)", "cosx", "cosine of x"] },
+  { "prompt": "Time complexity of binary search?", "answers": ["O(log n)", "log n", "logarithmic"] }
 ]

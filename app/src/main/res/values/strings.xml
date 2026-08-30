@@ -11,20 +11,28 @@
     <string name="label_apps">Apps to gate</string>
     <string name="unit_minutes">minutes</string>
     <string name="hint_unlock_duration">How long a correct answer keeps an app open before it asks again.</string>
+
+    <!-- Settings lock -->
+    <string name="label_settings_lock">Settings lock</string>
+    <string name="action_lock_now">Lock in now</string>
+    <string name="lock_state_open">Not locked yet</string>
+    <string name="lock_hint_open">Pick your apps and your unlock duration. As soon as you change either one, you get ten minutes to finish setting up — then both are frozen for three days.</string>
+    <string name="lock_hint_editing">You can still adjust the gated apps and the unlock duration. When this window closes, both are locked for three days.</string>
+    <string name="lock_locked_notice">Settings are locked. The gated apps and the unlock duration can\'t be changed right now.</string>
     <string name="action_open_accessibility">Open accessibility settings</string>
     <string name="action_load_file">Load file</string>
     <string name="action_build_qb">Build Your QB</string>
 
     <!-- Build Your QB -->
     <string name="title_build_qb">Build Your QB</string>
-    <string name="build_qb_intro">A question bank is a JSON file: a list of question-and-answer pairs FocusGate shows at the gate. The easiest way to make one is to let an AI turn your own notes into it. Here is everything you need.</string>
+    <string name="build_qb_intro">A question bank is a JSON file: a list of questions FocusGate shows at the gate. Each one carries a list of accepted answers, so a right answer worded differently still opens the app — and capitalisation and spaces never count against you. The easiest way to make one is to let an AI turn your own notes into it. Here is everything you need.</string>
     <string name="label_steps">How it works</string>
     <string name="build_qb_steps">1.  Copy the prompt below.\n2.  Open your AI chat (ChatGPT, Gemini, Claude, etc.).\n3.  Paste the prompt, then replace the last line with your own notes, topics, or textbook text.\n4.  The AI replies with the JSON. Save it as a .json file (or copy it into one).\n5.  Come back here and tap Load file to start using it.\n\nStuck on the format? Save or copy the sample below and give it to the AI as an example.</string>
     <string name="label_ai_prompt">Prompt for your AI</string>
     <string name="hint_ai_prompt">Copy this, paste it into your AI, and add your material at the end.</string>
     <string name="action_copy_prompt">Copy prompt</string>
     <string name="label_sample_file">Sample question bank</string>
-    <string name="hint_sample_file">The exact format FocusGate accepts. Save it as a file or copy it to show your AI.</string>
+    <string name="hint_sample_file">The exact format FocusGate accepts — note how "answers" is always a list, even for a one-word answer. Save it as a file or copy it to show your AI.</string>
     <string name="action_save_sample">Save sample file</string>
     <string name="action_copy_sample">Copy sample</string>
 
@@ -52,4 +60,6 @@
     <string name="label_question">Question</string>
     <string name="hint_your_answer">Your answer</string>
     <string name="action_unlock">Unlock</string>
+    <string name="gate_cooldown_heading">Take a breath.</string>
+    <string name="gate_cooldown_footer">The gate isn\'t taking answers right now. Wait it out.</string>
 </resources>
