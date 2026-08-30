@@ -133,6 +133,70 @@
 
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Settings lock: how long the gated apps and unlock duration stay frozen -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Card.Focus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_icon_chip"
+                        android:contentDescription="@null"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_lock" />
+
+                    <TextView
+                        style="@style/Text.CardLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:text="@string/label_settings_lock" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/lockStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:textColor="@color/text_primary"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/lockHint"
+                    style="@style/Text.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:lineSpacingMultiplier="1.15" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/lockNowButton"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="@string/action_lock_now" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
         <!-- Unlock duration -->
         <com.google.android.material.card.MaterialCardView
             style="@style/Card.Focus"
@@ -206,6 +270,7 @@
                     app:trackColorInactive="@color/night_3" />
 
                 <TextView
+                    android:id="@+id/durationHint"
                     style="@style/Text.Body"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

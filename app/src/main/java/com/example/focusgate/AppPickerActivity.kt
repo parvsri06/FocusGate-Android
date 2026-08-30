@@ -10,6 +10,7 @@ import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -21,12 +22,19 @@ import androidx.recyclerview.widget.RecyclerView
 /**
  * Searchable list of installed apps. Ticking a row saves immediately — there is no
  * "apply" step to forget about.
+ *
+ * While the three-day settings lock is in force the list is read-only: it still shows what
+ * is gated, but a tap does nothing except say why.
  */
 class AppPickerActivity : AppCompatActivity() {
 
     private lateinit var subtitle: TextView
     private lateinit var emptyState: TextView
+    private lateinit var lockedBanner: TextView
     private lateinit var adapter: AppAdapter
+
+    /** Read once per resume so the lock closing mid-session can't be worked around. */
+    private var editable = true
 
     private val blocked = HashSet<String>()
     private var allApps: List<InstalledApps.Entry> = emptyList()
@@ -43,6 +51,7 @@ class AppPickerActivity : AppCompatActivity() {
 
         subtitle = findViewById(R.id.pickerSubtitle)
         emptyState = findViewById(R.id.emptyState)
+        lockedBanner = findViewById(R.id.lockedBanner)
 
         blocked.addAll(Prefs.blockedPackages(this))
 
@@ -61,6 +70,7 @@ class AppPickerActivity : AppCompatActivity() {
             override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
         })
 
+        refreshLockState()
         updateSubtitle()
         InstalledApps.load(this) { entries ->
             if (isFinishing || isDestroyed) return@load
@@ -86,6 +96,23 @@ class AppPickerActivity : AppCompatActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        refreshLockState()
+    }
+
+    private fun refreshLockState() {
+        editable = Prefs.settingsEditable(this)
+        lockedBanner.isVisible = !editable
+        if (!editable) {
+            lockedBanner.text = "Locked until ${Prefs.formatUnlockMoment(this)}. " +
+                "You chose these apps — they stay chosen until then."
+        }
+        // Rows read `editable` when bound; repaint so a lock that closed while the picker
+        // was open takes effect on screen too.
+        if (::adapter.isInitialized) adapter.notifyDataSetChanged()
+    }
+
     private fun updateSubtitle() {
         subtitle.text = when (blocked.size) {
             0 -> "Nothing gated yet"
@@ -94,10 +121,22 @@ class AppPickerActivity : AppCompatActivity() {
         }
     }
 
+    /** Flips one app, unless the settings are locked. Returns the row's checked state after. */
     private fun toggle(entry: InstalledApps.Entry): Boolean {
+        if (!editable) {
+            Toast.makeText(this, R.string.lock_locked_notice, Toast.LENGTH_SHORT).show()
+            return entry.packageName in blocked
+        }
+
         val nowBlocked = blocked.add(entry.packageName)
         if (!nowBlocked) blocked.remove(entry.packageName)
-        Prefs.setBlockedPackages(this, blocked)
+        if (!Prefs.setBlockedPackages(this, blocked)) {
+            // The editing window shut between opening this screen and the tap — put it back.
+            blocked.clear()
+            blocked.addAll(Prefs.blockedPackages(this))
+            refreshLockState()
+            return entry.packageName in blocked
+        }
         updateSubtitle()
         return nowBlocked
     }
@@ -132,6 +171,8 @@ class AppPickerActivity : AppCompatActivity() {
                 label.text = entry.label
                 packageLabel.text = entry.packageName
                 check.isChecked = entry.packageName in blocked
+                check.isEnabled = editable
+                itemView.alpha = if (editable) 1f else 0.55f
                 itemView.setOnClickListener { check.isChecked = toggle(entry) }
             }
         }

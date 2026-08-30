@@ -1,6 +1,20 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
 }
+
+/**
+ * Release signing credentials, kept in keystore.properties at the repo root and gitignored
+ * along with the keystore itself. When the file is absent — a fresh clone, or CI without the
+ * secrets — the release build simply goes out unsigned instead of failing, so the project
+ * still assembles for anyone who only wants to compile it.
+ */
+val keystoreProperties = Properties().apply {
+    val file = rootProject.file("keystore.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+val hasReleaseKeystore = keystoreProperties.containsKey("storeFile")
 
 android {
     namespace = "com.example.focusgate"
@@ -12,10 +26,21 @@ android {
         applicationId = "com.example.focusgate"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    signingConfigs {
+        create("release") {
+            if (hasReleaseKeystore) {
+                storeFile = rootProject.file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+            }
+        }
     }
 
     buildTypes {
@@ -23,6 +48,8 @@ android {
             optimization {
                 enable = false
             }
+            // Null without the credentials — an unsigned APK beats a build that can't run.
+            signingConfig = signingConfigs.getByName("release").takeIf { hasReleaseKeystore }
         }
     }
     compileOptions {

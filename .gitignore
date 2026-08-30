@@ -13,3 +13,11 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Built APKs — shipped as GitHub Release assets, not tracked here
+/apk
+
+# Release signing — secrets. Never commit these; back them up off-machine.
+/keystore.properties
+*.jks
+*.keystore
