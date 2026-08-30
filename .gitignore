@@ -13,3 +13,6 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Built APKs — shipped as GitHub Release assets, not tracked here
+/apk
